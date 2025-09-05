@@ -1,0 +1,35 @@
+syntax="proto3";
+
+package coffee_service;
+
+option go_package = "./proto";
+
+service CoffeeService{
+    rpc GetMenu (MenuRequest) returns (stream Menu){}
+    rpc PlaceOrder(Order) returns (Reciept){}
+    rpc GetOrderStatus(Reciept) returns (OrderStatus) {}
+}
+
+message MenuRequest{}
+
+message Order{
+    repeated Item items=1;
+}
+
+message Reciept{
+    string id =1;
+}
+
+message Menu{
+    repeated Item items=1;
+}
+
+message Item{
+    string id =1;
+    string name=2;
+}
+
+message OrderStatus{
+    string orderId =1;
+    string status=2;
+}
